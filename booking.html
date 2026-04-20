@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Your Stay — Verdant Manor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .page-hero { background: var(--green); padding: 72px 0 56px; text-align: center; border-bottom: 1px solid rgba(200,168,75,0.2); }
+    .page-hero h1 { color: var(--cream); font-size: clamp(28px,5vw,50px); margin-bottom: 10px; }
+    .page-hero p { color: rgba(245,240,232,0.6); font-size: 15px; }
+
+    .booking-section { padding: 64px 0; background: var(--cream); }
+    .booking-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--cream2);
+      border-radius: var(--radius);
+      padding: 40px;
+    }
+    .form-card h2 { font-size: 24px; color: var(--green); margin-bottom: 28px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group { display: flex; flex-direction: column; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 7px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 14px;
+      border: 1px solid var(--cream2);
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); background: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .divider-text {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 12px; color: var(--gray); margin: 24px 0;
+    }
+    .divider-text::before, .divider-text::after { content: ''; flex: 1; height: 1px; background: var(--cream2); }
+
+    .wa-book-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 15px;
+      background: #25d366;
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .wa-book-btn:hover { background: #1da851; }
+    .wa-book-btn svg { width: 20px; height: 20px; fill: white; flex-shrink: 0; }
+
+    /* Summary card */
+    .summary-card {
+      background: var(--green);
+      border-radius: var(--radius);
+      padding: 32px;
+      color: var(--cream);
+      position: sticky;
+      top: 88px;
+    }
+    .summary-card h3 { font-size: 20px; color: var(--cream); margin-bottom: 6px; }
+    .summary-card .gold-line { width: 40px; height: 2px; background: var(--gold); margin-bottom: 24px; }
+    .summary-line {
+      display: flex; justify-content: space-between;
+      font-size: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(200,168,75,0.15);
+    }
+    .summary-line:last-of-type { border-bottom: none; }
+    .summary-line .label { color: rgba(245,240,232,0.6); }
+    .summary-line .value { color: var(--cream); font-weight: 500; }
+    .summary-total {
+      display: flex; justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(200,168,75,0.4);
+    }
+    .summary-total .label { color: var(--cream); font-weight: 600; }
+    .summary-total .value { color: var(--gold); font-size: 22px; font-family: 'Playfair Display', serif; }
+
+    .trust-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .trust-badge {
+      font-size: 11px;
+      padding: 5px 12px;
+      background: rgba(200,168,75,0.12);
+      color: rgba(245,240,232,0.75);
+      border-radius: 999px;
+      border: 1px solid rgba(200,168,75,0.2);
+    }
+
+    .success-msg {
+      display: none;
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      margin-top: 20px;
+      color: #2e7d32;
+    }
+    .success-msg h4 { margin-bottom: 6px; font-size: 16px; }
+    .success-msg p { font-size: 13px; }
+
+    @media (max-width: 900px) {
+      .booking-layout { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+    }
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body data-page="Book">
+<div id="nav-placeholder"></div>
+
+<div class="page-hero">
+  <span class="section-label">Reservations</span>
+  <h1>Book Your Stay</h1>
+  <p>Complete the form below or reach us instantly on WhatsApp.</p>
+</div>
+
+<section class="booking-section">
+  <div class="container">
+    <div class="booking-layout">
+
+      <!-- Form -->
+      <div class="form-card fade-in">
+        <h2>Reservation Details</h2>
+        <div class="form-grid" id="booking-form">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="Chidinma"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Okonkwo"/>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com"/>
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" id="phone" placeholder="+234 800 000 0000"/>
+          </div>
+          <div class="form-group">
+            <label>Check-In Date</label>
+            <input type="date" id="checkin"/>
+          </div>
+          <div class="form-group">
+            <label>Check-Out Date</label>
+            <input type="date" id="checkout"/>
+          </div>
+          <div class="form-group">
+            <label>Room Type</label>
+            <select id="room-type">
+              <option value="">Select a room</option>
+              <option value="Classic Room">Classic Room — ₦45,000/night</option>
+              <option value="Deluxe Garden Room">Deluxe Garden Room — ₦85,000/night</option>
+              <option value="Executive Suite">Executive Suite — ₦145,000/night</option>
+              <option value="Presidential Suite">Presidential Suite — ₦250,000/night</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select id="guests">
+              <option>1 Guest</option>
+              <option selected>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5+ Guests</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Special Requests (Optional)</label>
+            <textarea id="requests" placeholder="Early check-in, anniversary setup, dietary requirements..."></textarea>
+          </div>
+          <div class="form-group full">
+            <button class="btn btn-gold" style="width:100%;padding:16px;font-size:14px;" onclick="submitBooking()">
+              Confirm Reservation
+            </button>
+          </div>
+        </div>
+
+        <div class="divider-text">or book instantly via</div>
+
+        <a href="#" id="wa-btn" class="wa-book-btn" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book via WhatsApp
+        </a>
+
+        <div class="success-msg" id="success-msg">
+          <h4>Reservation Received!</h4>
+          <p>Thank you! We'll confirm your booking within 2 hours via email and phone. Check your inbox for a confirmation.</p>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="summary-card fade-in">
+        <h3>Booking Summary</h3>
+        <div class="gold-line"></div>
+        <div class="summary-line">
+          <span class="label">Room</span>
+          <span class="value" id="sum-room">Not selected</span>
+        </div>
+        <div class="summary-line">
+          <span class="label">Check-In</span>
+          <span class="value" id="sum-checkin">—</span>
+        </div>
+        <div class="summary-line">
+          <span class="label">Check-Out</span>
+          <span class="value" id="sum-checkout">—</span>
+        </div>
+        <div class="summary-line">
+          <span class="label">Nights</span>
+          <span class="value" id="sum-nights">—</span>
+        </div>
+        <div class="summary-line">
+          <span class="label">Guests</span>
+          <span class="value" id="sum-guests">2 Guests</span>
+        </div>
+        <div class="summary-total">
+          <span class="label">Estimated Total</span>
+          <span class="value" id="sum-total">—</span>
+        </div>
+
+        <div style="margin-top:24px;font-size:13px;color:rgba(245,240,232,0.55);line-height:1.7;">
+          <strong style="color:var(--gold);display:block;margin-bottom:6px;">Cancellation Policy</strong>
+          Free cancellation up to 48 hours before check-in. After that, one night's charge applies.
+        </div>
+
+        <div class="trust-badges">
+          <span class="trust-badge">Secure Booking</span>
+          <span class="trust-badge">Best Rate Guaranteed</span>
+          <span class="trust-badge">Instant Confirmation</span>
+          <span class="trust-badge">No Hidden Fees</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/main.js"></script>
+<script>
+  const prices = { 'Classic Room': 45000, 'Deluxe Garden Room': 85000, 'Executive Suite': 145000, 'Presidential Suite': 250000 };
+  const fmt = n => '₦' + n.toLocaleString();
+
+  const today = new Date().toISOString().split('T')[0];
+  const tomorrow = new Date(Date.now()+86400000).toISOString().split('T')[0];
+  document.getElementById('checkin').value = today;
+  document.getElementById('checkout').value = tomorrow;
+  document.getElementById('checkin').min = today;
+
+  function updateSummary() {
+    const ci = document.getElementById('checkin').value;
+    const co = document.getElementById('checkout').value;
+    const room = document.getElementById('room-type').value;
+    const guests = document.getElementById('guests').value;
+    const nights = ci && co ? Math.max(0, Math.round((new Date(co)-new Date(ci))/(86400000))) : 0;
+    const price = prices[room] || 0;
+
+    document.getElementById('sum-room').textContent = room || 'Not selected';
+    document.getElementById('sum-checkin').textContent = ci ? new Date(ci+'T12:00:00').toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}) : '—';
+    document.getElementById('sum-checkout').textContent = co ? new Date(co+'T12:00:00').toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}) : '—';
+    document.getElementById('sum-nights').textContent = nights > 0 ? nights + ' night' + (nights > 1 ? 's' : '') : '—';
+    document.getElementById('sum-guests').textContent = guests;
+    document.getElementById('sum-total').textContent = (price && nights) ? fmt(price * nights) : '—';
+
+    const waText = encodeURIComponent(`Hello Verdant Manor,\n\nI'd like to book a ${room || 'room'}.\nCheck-in: ${ci}\nCheck-out: ${co}\nGuests: ${guests}\n\nKindly confirm availability.`);
+    document.getElementById('wa-btn').href = `https://wa.me/2348000000000?text=${waText}`;
+  }
+
+  ['checkin','checkout','room-type','guests'].forEach(id => {
+    document.getElementById(id).addEventListener('change', updateSummary);
+  });
+  updateSummary();
+
+  function submitBooking() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!fname || !email) { alert('Please fill in at least your name and email.'); return; }
+    document.getElementById('success-msg').style.display = 'block';
+    document.getElementById('success-msg').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

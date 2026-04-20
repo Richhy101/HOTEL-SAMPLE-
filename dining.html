@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dining — Verdant Manor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .page-hero { background: var(--green); padding: 72px 0 56px; text-align: center; border-bottom: 1px solid rgba(200,168,75,0.2); }
+    .page-hero h1 { color: var(--cream); font-size: clamp(28px,5vw,50px); margin-bottom: 10px; }
+    .page-hero p { color: rgba(245,240,232,0.6); font-size: 15px; }
+
+    .venue-section { padding: 80px 0; background: var(--cream); }
+    .venue-block { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--cream2); margin-bottom: 48px; }
+    .venue-block.reverse { direction: rtl; }
+    .venue-block.reverse > * { direction: ltr; }
+    .venue-img { height: 420px; overflow: hidden; }
+    .venue-img img { width: 100%; height: 100%; object-fit: cover; }
+    .venue-info { background: var(--white); padding: 48px; display: flex; flex-direction: column; justify-content: center; }
+    .venue-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .venue-name { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--green); margin-bottom: 16px; }
+    .venue-desc { font-size: 15px; color: var(--gray); line-height: 1.8; margin-bottom: 24px; }
+    .hours-row { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+    .hours-item { font-size: 13px; color: var(--gray); }
+    .hours-item strong { display: block; color: var(--green); font-weight: 600; margin-bottom: 2px; }
+
+    @media (max-width: 768px) {
+      .venue-block, .venue-block.reverse { grid-template-columns: 1fr; direction: ltr; }
+      .venue-img { height: 260px; }
+      .venue-info { padding: 28px; }
+    }
+
+    /* Menu teaser */
+    .menu-section { padding: 80px 0; background: var(--green); }
+    .menu-section .section-title { color: var(--cream); }
+    .menu-tabs { display: flex; gap: 0; border-bottom: 1px solid rgba(200,168,75,0.2); margin-bottom: 40px; overflow-x: auto; }
+    .menu-tab {
+      padding: 14px 24px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.5);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .menu-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .menu-item {
+      background: rgba(245,240,232,0.04);
+      border: 1px solid rgba(200,168,75,0.12);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .menu-item-info h4 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--cream); margin-bottom: 4px; }
+    .menu-item-info p { font-size: 12px; color: rgba(245,240,232,0.5); line-height: 1.5; }
+    .menu-item-price { font-size: 15px; font-weight: 600; color: var(--gold); white-space: nowrap; }
+    @media (max-width: 640px) { .menu-grid { grid-template-columns: 1fr; } }
+
+    .reservation-strip { background: var(--cream2); padding: 48px 0; text-align: center; border-top: 1px solid rgba(200,168,75,0.2); }
+    .reservation-strip h3 { font-size: 26px; color: var(--green); margin-bottom: 10px; }
+    .reservation-strip p { color: var(--gray); margin-bottom: 24px; }
+    .res-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body data-page="Dining">
+<div id="nav-placeholder"></div>
+
+<div class="page-hero">
+  <span class="section-label">Culinary Experiences</span>
+  <h1>Dining at Verdant Manor</h1>
+  <p>Where exceptional Nigerian cuisine meets world-class gastronomy.</p>
+</div>
+
+<!-- Venues -->
+<section class="venue-section">
+  <div class="container">
+
+    <div class="venue-block fade-in">
+      <div class="venue-img">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="The Verdant Restaurant"/>
+      </div>
+      <div class="venue-info">
+        <div class="venue-tag">Signature Restaurant</div>
+        <h2 class="venue-name">The Verdant Restaurant</h2>
+        <p class="venue-desc">Our flagship restaurant celebrates the richness of Nigerian culinary heritage with a refined, contemporary touch. Executive Chef Tunde Adeyemi crafts menus that honour traditional recipes while embracing modern techniques and seasonal, locally sourced ingredients.</p>
+        <div class="hours-row">
+          <div class="hours-item"><strong>Breakfast</strong>6:30am – 10:30am</div>
+          <div class="hours-item"><strong>Lunch</strong>12:00pm – 3:00pm</div>
+          <div class="hours-item"><strong>Dinner</strong>6:30pm – 10:30pm</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="#reserve" class="btn btn-gold" style="padding:11px 24px;font-size:12px;">Reserve a Table</a>
+          <button class="btn btn-dark" style="padding:11px 24px;font-size:12px;" onclick="showMenu('restaurant')">View Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="venue-block reverse fade-in">
+      <div class="venue-info">
+        <div class="venue-tag">Bar & Lounge</div>
+        <h2 class="venue-name">The Amber Bar</h2>
+        <p class="venue-desc">A sophisticated retreat for the evening hour. The Amber Bar offers an award-winning cocktail list, curated international wines, premium spirits, and live jazz on Friday and Saturday nights. The perfect place to begin or end your evening in style.</p>
+        <div class="hours-row">
+          <div class="hours-item"><strong>Daily</strong>4:00pm – 1:00am</div>
+          <div class="hours-item"><strong>Live Jazz</strong>Fri & Sat from 8pm</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="https://wa.me/2348000000000?text=Hello%2C%20I'd%20like%20to%20book%20the%20bar%20area." class="btn btn-gold" style="padding:11px 24px;font-size:12px;" target="_blank">Book the Bar</a>
+          <button class="btn btn-dark" style="padding:11px 24px;font-size:12px;" onclick="showMenu('bar')">Cocktail Menu</button>
+        </div>
+      </div>
+      <div class="venue-img">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="The Amber Bar"/>
+      </div>
+    </div>
+
+    <div class="venue-block fade-in">
+      <div class="venue-img">
+        <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=800&q=80" alt="Private Dining"/>
+      </div>
+      <div class="venue-info">
+        <div class="venue-tag">Private Dining</div>
+        <h2 class="venue-name">The Okafor Room</h2>
+        <p class="venue-desc">For intimate gatherings, business dinners, and special celebrations. Our private dining room seats up to 16 guests and can be styled for any occasion. A dedicated sommelier and personal chef complete the bespoke experience.</p>
+        <div class="hours-row">
+          <div class="hours-item"><strong>By Reservation</strong>Available daily</div>
+          <div class="hours-item"><strong>Capacity</strong>Up to 16 guests</div>
+        </div>
+        <a href="https://wa.me/2348000000000?text=Hello%2C%20I'd%20like%20to%20enquire%20about%20private%20dining." class="btn btn-gold" style="padding:11px 24px;font-size:12px;" target="_blank">Enquire Now</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Menu Teaser -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div style="margin-bottom:32px;">
+      <span class="section-label">Sample Menu</span>
+      <h2 class="section-title">A Taste of What Awaits</h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-menu="starters">Starters</button>
+      <button class="menu-tab" data-menu="mains">Main Course</button>
+      <button class="menu-tab" data-menu="nigerian">Nigerian Classics</button>
+      <button class="menu-tab" data-menu="desserts">Desserts</button>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+  </div>
+</section>
+
+<!-- Reserve strip -->
+<div class="reservation-strip" id="reserve">
+  <div class="container">
+    <h3>Reserve Your Table</h3>
+    <p>For reservations, call us or send a WhatsApp message and we'll confirm within the hour.</p>
+    <div class="res-actions">
+      <a href="tel:+2348000000000" class="btn btn-gold">Call +234 800 000 0000</a>
+      <a href="https://wa.me/2348000000000?text=Hello%2C%20I'd%20like%20to%20reserve%20a%20table%20at%20The%20Verdant%20Restaurant." class="btn btn-dark" target="_blank">WhatsApp Reservation</a>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/main.js"></script>
+<script>
+const menus = {
+  starters: [
+    { name: 'Peppered Goat Cheese Bruschetta', desc: 'With suya-spiced honey and wild rocket', price: '₦4,500' },
+    { name: 'Ofe Onugbu Bisque', desc: 'Bitter leaf soup reimagined as a silky velouté', price: '₦5,200' },
+    { name: 'Smoked Catfish Tartare', desc: 'With avocado, pickled shallots, and puff puff crisps', price: '₦6,800' },
+    { name: 'Burrata & Uziza Pesto', desc: 'Creamy burrata with house-made uziza leaf pesto', price: '₦5,500' },
+  ],
+  mains: [
+    { name: 'Grilled Atlantic Lobster', desc: 'Scotch bonnet butter, jollof risotto, charred lime', price: '₦28,000' },
+    { name: '400g Wagyu Ribeye', desc: 'Bone marrow, suya spice rub, peppercorn jus', price: '₦35,000' },
+    { name: 'Pan-seared Sea Bass', desc: 'Banga sauce, coconut cream, plantain purée', price: '₦18,500' },
+    { name: 'Duck Confit', desc: 'With zobo jus, yam fondant, and sautéed greens', price: '₦22,000' },
+  ],
+  nigerian: [
+    { name: 'Afang Soup', desc: 'Traditional Calabar recipe, assorted meat, eba or pounded yam', price: '₦8,500' },
+    { name: 'Pepper Soup', desc: 'Native catfish or goat, aromatic spices, agbalumo garnish', price: '₦7,200' },
+    { name: 'Signature Jollof Rice', desc: 'Party jollof, grilled chicken, fried plantain, moi-moi', price: '₦9,500' },
+    { name: 'Nkwobi & Isi Ewu', desc: 'Classic cow foot and goat head in traditional ugba sauce', price: '₦12,000' },
+  ],
+  desserts: [
+    { name: 'Zobo & Hibiscus Panna Cotta', desc: 'With chin-chin crumble and mango coulis', price: '₦4,200' },
+    { name: 'Dark Chocolate Fondant', desc: 'Nigerian cocoa, salted caramel, vanilla bean ice cream', price: '₦4,800' },
+    { name: 'Puff Puff Beignets', desc: 'With cardamom crème anglaise and seasonal fruit', price: '₦3,500' },
+    { name: 'Cheese Board', desc: 'Selection of African and imported cheeses, crackers, preserves', price: '₦8,500' },
+  ],
+};
+
+function renderMenu(key) {
+  const grid = document.getElementById('menu-grid');
+  grid.innerHTML = menus[key].map(item => `
+    <div class="menu-item">
+      <div class="menu-item-info">
+        <h4>${item.name}</h4>
+        <p>${item.desc}</p>
+      </div>
+      <span class="menu-item-price">${item.price}</span>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderMenu(tab.dataset.menu);
+  });
+});
+
+renderMenu('starters');
+</script>
+</body>
+</html>

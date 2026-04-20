@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rooms & Suites — Verdant Manor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .page-hero {
+      background: var(--green);
+      padding: 80px 0 64px;
+      text-align: center;
+      border-bottom: 1px solid rgba(200,168,75,0.2);
+    }
+    .page-hero h1 { color: var(--cream); font-size: clamp(32px,5vw,56px); margin-bottom: 12px; }
+    .page-hero p { color: rgba(245,240,232,0.65); font-size: 16px; max-width: 480px; margin: 0 auto; }
+
+    .filter-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--cream2);
+      padding: 0;
+      position: sticky;
+      top: 72px;
+      z-index: 50;
+    }
+    .filter-inner {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .filter-btn {
+      padding: 16px 24px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .filter-btn.active, .filter-btn:hover { color: var(--green); border-bottom-color: var(--gold); }
+
+    .rooms-list { padding: 64px 0; background: var(--cream); }
+
+    .room-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--white);
+      border: 1px solid var(--cream2);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 32px;
+      transition: border-color var(--transition);
+    }
+    .room-row:hover { border-color: rgba(200,168,75,0.5); }
+    .room-row.reverse { direction: rtl; }
+    .room-row.reverse > * { direction: ltr; }
+
+    .room-img { height: 360px; overflow: hidden; position: relative; }
+    .room-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .room-row:hover .room-img img { transform: scale(1.04); }
+    .room-badge {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .room-info { padding: 40px 44px; display: flex; flex-direction: column; justify-content: center; }
+    .room-cat { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .room-title { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--green); margin-bottom: 16px; }
+    .room-desc { font-size: 15px; color: var(--gray); line-height: 1.75; margin-bottom: 24px; }
+    .room-amenities { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .amenity-tag {
+      font-size: 12px;
+      padding: 5px 12px;
+      background: rgba(26,36,22,0.06);
+      color: var(--green);
+      border-radius: 999px;
+      border: 1px solid rgba(26,36,22,0.12);
+    }
+    .room-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid var(--cream2);
+    }
+    .room-price-big { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--green); }
+    .room-price-big span { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: var(--gray); }
+    .room-actions { display: flex; gap: 10px; }
+
+    @media (max-width: 768px) {
+      .room-row, .room-row.reverse { grid-template-columns: 1fr; direction: ltr; }
+      .room-img { height: 240px; }
+      .room-info { padding: 24px; }
+    }
+
+    .compare-banner {
+      background: var(--green);
+      padding: 40px 0;
+      text-align: center;
+    }
+    .compare-banner h3 { color: var(--cream); font-size: 22px; margin-bottom: 8px; }
+    .compare-banner p { color: rgba(245,240,232,0.6); font-size: 14px; margin-bottom: 20px; }
+    .compare-table-wrap { overflow-x: auto; margin-top: 40px; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .compare-table th {
+      background: var(--green);
+      color: var(--cream);
+      padding: 14px 16px;
+      text-align: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+    }
+    .compare-table th:first-child { color: var(--gold); font-family: 'Inter', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; }
+    .compare-table td { padding: 12px 16px; border-bottom: 1px solid var(--cream2); color: var(--black); }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table tr:nth-child(even) td { background: #faf8f3; }
+    .check { color: #1a9e75; font-weight: 600; }
+    .cross { color: #ccc; }
+  </style>
+</head>
+<body data-page="Rooms">
+<div id="nav-placeholder"></div>
+
+<div class="page-hero">
+  <span class="section-label">Accommodations</span>
+  <h1>Rooms & Suites</h1>
+  <p>Each room is a sanctuary of comfort, designed to exceed every expectation.</p>
+</div>
+
+<div class="filter-bar">
+  <div class="container">
+    <div class="filter-inner">
+      <button class="filter-btn active" data-filter="all">All Rooms</button>
+      <button class="filter-btn" data-filter="standard">Standard</button>
+      <button class="filter-btn" data-filter="deluxe">Deluxe</button>
+      <button class="filter-btn" data-filter="executive">Executive</button>
+      <button class="filter-btn" data-filter="suite">Suites</button>
+    </div>
+  </div>
+</div>
+
+<section class="rooms-list">
+  <div class="container">
+
+    <!-- Classic Room -->
+    <div class="room-row fade-in" data-category="standard">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80" alt="Classic Room"/>
+      </div>
+      <div class="room-info">
+        <div class="room-cat">Standard</div>
+        <h2 class="room-title">Classic Room</h2>
+        <p class="room-desc">A refined retreat featuring a plush king-size bed, contemporary décor with African art accents, and a marble-clad en-suite bathroom. Perfect for solo travellers and couples seeking comfort.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">King Bed</span>
+          <span class="amenity-tag">Free WiFi</span>
+          <span class="amenity-tag">Air Conditioning</span>
+          <span class="amenity-tag">55" Smart TV</span>
+          <span class="amenity-tag">Mini Bar</span>
+          <span class="amenity-tag">Room Service</span>
+          <span class="amenity-tag">In-room Safe</span>
+        </div>
+        <div class="room-footer">
+          <div>
+            <div class="room-price-big">₦45,000 <span>/ night</span></div>
+            <div style="font-size:12px;color:var(--gray);margin-top:2px;">Incl. VAT & service charge</div>
+          </div>
+          <div class="room-actions">
+            <a href="gallery.html" class="btn btn-dark" style="padding:10px 20px;font-size:12px;">Gallery</a>
+            <a href="booking.html?room=classic" class="btn btn-gold" style="padding:10px 20px;font-size:12px;">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deluxe Room -->
+    <div class="room-row reverse fade-in" data-category="deluxe">
+      <div class="room-info">
+        <div class="room-cat">Deluxe</div>
+        <h2 class="room-title">Deluxe Garden Room</h2>
+        <p class="room-desc">Spacious and serene, the Deluxe Garden Room opens onto a private balcony with lush garden views. Thoughtfully designed with premium linens, a walk-in shower, and complimentary breakfast for two.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">King Bed</span>
+          <span class="amenity-tag">Garden Balcony</span>
+          <span class="amenity-tag">Breakfast Incl.</span>
+          <span class="amenity-tag">Bathtub + Shower</span>
+          <span class="amenity-tag">Nespresso Machine</span>
+          <span class="amenity-tag">Pillow Menu</span>
+          <span class="amenity-tag">Bathrobe & Slippers</span>
+        </div>
+        <div class="room-footer">
+          <div>
+            <div class="room-price-big">₦85,000 <span>/ night</span></div>
+            <div style="font-size:12px;color:var(--gray);margin-top:2px;">Incl. breakfast for 2</div>
+          </div>
+          <div class="room-actions">
+            <a href="gallery.html" class="btn btn-dark" style="padding:10px 20px;font-size:12px;">Gallery</a>
+            <a href="booking.html?room=deluxe" class="btn btn-gold" style="padding:10px 20px;font-size:12px;">Book Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="room-img">
+        <div class="room-badge">Most Popular</div>
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700&q=80" alt="Deluxe Room"/>
+      </div>
+    </div>
+
+    <!-- Executive Suite -->
+    <div class="room-row fade-in" data-category="executive">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=700&q=80" alt="Executive Suite"/>
+      </div>
+      <div class="room-info">
+        <div class="room-cat">Executive</div>
+        <h2 class="room-title">Executive Suite</h2>
+        <p class="room-desc">Designed for the discerning business traveller, this suite features a separate living area, a dedicated work desk with ergonomic seating, high-speed fibre internet, and exclusive access to the Executive Lounge.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">Separate Lounge</span>
+          <span class="amenity-tag">Executive Lounge Access</span>
+          <span class="amenity-tag">Fibre WiFi</span>
+          <span class="amenity-tag">Daily Breakfast</span>
+          <span class="amenity-tag">Evening Cocktails</span>
+          <span class="amenity-tag">Iron & Board</span>
+          <span class="amenity-tag">Express Laundry</span>
+        </div>
+        <div class="room-footer">
+          <div>
+            <div class="room-price-big">₦145,000 <span>/ night</span></div>
+            <div style="font-size:12px;color:var(--gray);margin-top:2px;">Incl. full board & lounge</div>
+          </div>
+          <div class="room-actions">
+            <a href="gallery.html" class="btn btn-dark" style="padding:10px 20px;font-size:12px;">Gallery</a>
+            <a href="booking.html?room=executive" class="btn btn-gold" style="padding:10px 20px;font-size:12px;">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Presidential Suite -->
+    <div class="room-row reverse fade-in" data-category="suite">
+      <div class="room-info">
+        <div class="room-cat">Presidential</div>
+        <h2 class="room-title">Presidential Suite</h2>
+        <p class="room-desc">The pinnacle of Nigerian luxury. This 280sqm penthouse suite features a private plunge pool, panoramic rooftop terrace, dedicated butler service, a fully equipped kitchen, and a private cinema room.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">280 sqm</span>
+          <span class="amenity-tag">Private Pool</span>
+          <span class="amenity-tag">Rooftop Terrace</span>
+          <span class="amenity-tag">Butler Service</span>
+          <span class="amenity-tag">Private Cinema</span>
+          <span class="amenity-tag">Full Kitchen</span>
+          <span class="amenity-tag">2 Bedrooms</span>
+          <span class="amenity-tag">Jacuzzi</span>
+        </div>
+        <div class="room-footer">
+          <div>
+            <div class="room-price-big">₦250,000 <span>/ night</span></div>
+            <div style="font-size:12px;color:var(--gray);margin-top:2px;">All-inclusive with butler</div>
+          </div>
+          <div class="room-actions">
+            <a href="gallery.html" class="btn btn-dark" style="padding:10px 20px;font-size:12px;">Gallery</a>
+            <a href="booking.html?room=presidential" class="btn btn-gold" style="padding:10px 20px;font-size:12px;">Book Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="room-img">
+        <div class="room-badge">Signature Suite</div>
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&q=80" alt="Presidential Suite"/>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Compare table -->
+<section style="background:var(--cream);padding:0 0 80px;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:40px;">
+      <span class="section-label">Compare</span>
+      <h2 class="section-title">Room Comparison</h2>
+    </div>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Classic</th>
+            <th>Deluxe</th>
+            <th>Executive</th>
+            <th>Presidential</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Price / Night</td><td>₦45,000</td><td>₦85,000</td><td>₦145,000</td><td>₦250,000</td></tr>
+          <tr><td>Room Size</td><td>32 sqm</td><td>48 sqm</td><td>72 sqm</td><td>280 sqm</td></tr>
+          <tr><td>Breakfast Included</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Balcony / Terrace</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓ Rooftop</td></tr>
+          <tr><td>Butler Service</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+          <tr><td>Private Pool</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+          <tr><td>Executive Lounge</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Free WiFi</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓ Fibre</td><td class="check">✓ Fibre</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/main.js"></script>
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.room-row').forEach(row => {
+        row.style.display = (f === 'all' || row.dataset.category === f) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
